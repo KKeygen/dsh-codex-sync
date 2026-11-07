@@ -8,6 +8,8 @@ import { execFileSync } from 'node:child_process'
 
 const suites = [
   'test/host.smoke.mjs',
+  'test/context-budget.test.mjs',
+  'test/native-compaction.test.mjs',
   'test/client.render.mjs',
   'test/codex-reader.test.mjs',
   'test/codex-titles.test.mjs',

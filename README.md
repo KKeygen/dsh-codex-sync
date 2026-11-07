@@ -1,3 +1,5 @@
+> Local DSH 0.2.2 compatibility update: [protocol, context budgeting and verification](docs/dsh-0.2.2-context.md).
+
 <div align="center">
 
 # ⚡ dsh-codex-sync

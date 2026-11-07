@@ -1,6 +1,6 @@
 {
   "name": "dsh-codex-sync",
-  "version": "1.6.2",
+  "version": "1.6.3-local.20261107.1",
   "description": "Two-way Codex↔DSH bridge: skills from ~/.codex/skills, session import with workspace attach, live MCP mirroring of mcp_servers, and a Codex-side reverse MCP installer.",
   "keywords": [
     "dsh",
@@ -62,7 +62,9 @@
       "inject": [
         "@deepseek-ai/dsh-client-runtime",
         "@deepseek-ai/dsh-client-ui-sidebar",
-        "@deepseek-ai/dsh-client-ui-slots"
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-settings"
       ],
       "platform": "web"
     }
@@ -71,8 +73,8 @@
     "node": ">=20"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-mcp-client": "^0.0.1-rc.1 || 0.2.0-rc.2"
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-mcp-client": "^0.0.1-rc.1 || 0.2.0-rc.2 || 0.2.2-rc.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-mcp-client": {
@@ -80,12 +82,15 @@
     }
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "^4.0.1",
-    "@deepseek-ai/dsh-session-format-catalog": "0.1.7-rc.2",
-    "@deepseek-ai/dsh-session-format-v0-to-v1": "0.1.7-rc.2",
-    "@deepseek-ai/dsh-session-format-v1-to-v2": "0.1.7-rc.2",
-    "@deepseek-ai/dsh-session-format-v2-to-v3": "0.1.7-rc.2",
-    "@deepseek-ai/dsh-session-format-v3-to-v4": "0.1.7-rc.2",
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-compaction-basic": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-session-format-catalog": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-session-format-v0-to-v1": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-session-format-v1-to-v2": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-session-format-v2-to-v3": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-session-format-v3-to-v4": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-session-projection": "0.2.2-rc.1",
+    "@deepseek-ai/dsh-token-meter": "0.2.2-rc.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   }

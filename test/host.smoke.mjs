@@ -106,9 +106,8 @@ command = "computer"
       constructor(c) { super(c, 'commands', true) }
       register(def) { this.registered = this.registered ?? []; this.registered.push(def); return () => {} }
     }
-    class StubWebServer extends Service {
-      constructor(c) { super(c, 'webServer', true) }
-      register(def) { this.registration = def; return () => {} }
+    class StubConnection extends Service {
+      constructor(c) { super(c, 'connection', true); this.fetch = { register: def => { this.registration = def; return () => {} } } }
     }
     const ctx = new Context()
     const mounted = []
@@ -119,7 +118,7 @@ command = "computer"
     }
     await ctx.plugin(StubSystemPrompt)
     await ctx.plugin(StubCommands)
-    await ctx.plugin(StubWebServer)
+    await ctx.plugin(StubConnection)
     const MCP_CONFIG = { codexHome, maxSkills: 30, mcpMirrorDeny: ['node_repl'], mcpMirrorSilent: ['exa'] }
     await ctx.plugin(plugin, { ...MCP_CONFIG, mcpMirror: false }) // mirror tested separately below
     await new Promise((r) => setTimeout(r, 100))
@@ -192,20 +191,12 @@ command = "computer"
     assert.match(disabled, /autoImport: off/)
 
     // HTTP server endpoints: /settings, /setting, /mcp-status
-    const { Readable } = await import('node:stream')
     const callHttp = async (method, path, body = null) => {
-      const req = Readable.from(body ? [Buffer.from(JSON.stringify(body))] : [])
-      req.method = method
-      req.url = path
-      let out = ''
-      const headers = {}
-      const res = {
-        statusCode: 200,
-        setHeader(k, v) { headers[k] = v },
-        end(chunk) { if (chunk) out += chunk },
-      }
-      await ctx.webServer.registration.handler(req, res)
-      return { status: res.statusCode, headers, data: JSON.parse(out || '{}') }
+      const wire = await ctx.connection.registration.fetch(new Request('http://host/api/dsh-codex-sync/http', { method:'POST', body:JSON.stringify({type:'client-request',rpcId:'test-rpc',method:'dsh-codex-sync/http',payload:{path,method,body:body === null ? '' : JSON.stringify(body)}}) }))
+      const envelope = await wire.json()
+      assert.equal(envelope.result.ok,true)
+      const value = envelope.result.value
+      return { status: value.status, headers: value.headers, data: JSON.parse(value.body || '{}') }
     }
 
     // GET /settings

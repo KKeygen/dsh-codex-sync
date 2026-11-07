@@ -157,6 +157,7 @@ test('commands: /codex-skills, /codex-skill all|one persist and report', async (
       commands: { register: (cmd) => registered.set(cmd.name, cmd) },
       logger: { info() {}, warn() {} },
       get: () => undefined,
+      on: () => () => {},
       effect: () => () => {},
       plugin: () => ({ apply() {} }), // nested http plugin: stub, never applied
       systemPrompt: { section: () => {} },

@@ -46,12 +46,14 @@ test('client bundle: loads, applies, renders SyncMenu without throwing', async (
   // apply the client plugin against a fake slots ctx and capture the component
   let capturedComponent
   let capturedDef
+  const registrations = new Map()
   const slots = {
-    inject(name, cb) { assert.equal(name, 'shell.overlay'); cb() },
-    register(def, component) { capturedDef = def; capturedComponent = component },
+    inject(name, cb) { assert.ok(['shell.overlay', 'settings.section'].includes(name)); cb() },
+    register(def, component) { registrations.set(def.name, component); capturedDef = def; capturedComponent = component },
   }
   plugin.apply({
     slots,
+    get(name) { assert.equal(name, 'connection'); return { rpc: { call() { throw new Error('SSR must not make RPC calls') } } } },
   })
   assert.ok(capturedComponent, 'register must be called with a component')
   assert.equal(capturedDef.name, 'shell.overlay')
@@ -63,6 +65,9 @@ test('client bundle: loads, applies, renders SyncMenu without throwing', async (
   const { renderToStaticMarkup } = require(join(reactDomDir, 'server.js'))
   // shell.overlay passes no props at mount
   const html = renderToStaticMarkup(React.createElement(capturedComponent))
+  const settingsHtml = renderToStaticMarkup(React.createElement(registrations.get('settings.section')))
+  assert.match(settingsHtml, /1.6.3-local.20261107.1/, 'stable settings entry exposes installed version')
+  assert.doesNotMatch(settingsHtml, /display:\s*none/, 'settings entry does not depend on sidebar DOM')
   assert.match(html, /Sync|同步设置/, 'button title must render')
   assert.match(html, /M8\.086\.457/, 'Codex SVG path must render')
   assert.match(html, /data-codex-sync-trigger/, 'trigger attribute must be present')

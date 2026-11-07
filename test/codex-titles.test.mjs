@@ -89,3 +89,19 @@ test('catalog and actual import use full saved titles; rollout, first-prompt and
   await importCodex({ get: () => undefined }, persistence, {}, root)
   assert.equal(store.get('codex-a').events.filter(e => e.type === 'session/title').length, 1)
 })
+
+
+test('catalog uses indexed metadata without parsing large bodies; actual import still validates sources', async t => {
+  const root = home(t)
+  const file = rollout(root, 'indexed', 'Rollout')
+  sql(root, `CREATE TABLE threads(id TEXT, rollout_path TEXT, cwd TEXT, source TEXT, created_at INTEGER, updated_at INTEGER, title TEXT, name TEXT); INSERT INTO threads VALUES('indexed','${file}','/indexed/project','cli',1000,2000,'Old title','Saved name');`)
+  // Catalog preview must not need even a syntactically valid conversation body.
+  writeFileSync(file, 'not a rollout body')
+  const { persistence, store } = dest()
+  const catalog = await listImportCatalog(persistence, {}, root)
+  assert.equal(catalog.projects[0].cwd, '/indexed/project')
+  assert.equal(catalog.projects[0].sessions[0].title, '[codex] Saved name')
+  assert.equal(catalog.projects[0].sessions[0].lastTime, 2000000)
+  await importCodex({ get: () => undefined }, persistence, {}, root)
+  assert.equal(store.size, 0, 'metadata preview cannot create an unvalidated imported log')
+})
