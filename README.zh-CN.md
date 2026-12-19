@@ -188,3 +188,5 @@ corrupt session log: seq gap in committed region at line L
 ## 📄 开源许可
 
 [MIT License](LICENSE) © 2026 Walvez
+
+按选择导入会创建新的 DSH 会话副本，保留原会话和已有副本。导出会创建新的 Codex 会话。可读取时保留来源 Codex 的模型、提供方和推理档位，以便导回时恢复。

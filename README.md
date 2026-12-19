@@ -188,3 +188,5 @@ This package bundles a first-class `codex-sync` skill. Your DSH AI Agent can ope
 ## 📄 License
 
 [MIT License](LICENSE) © 2026 Walvez
+
+Importing by selection forks a new DSH conversation without changing the original or an existing copy. Exporting creates a new Codex conversation. When available, the source Codex model, provider and reasoning effort are retained for export.
